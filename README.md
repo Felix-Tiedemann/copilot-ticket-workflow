@@ -48,11 +48,11 @@ Each subagent runs in its own context and returns only a summary, which keeps th
 
 | Agent | Role | Model (fallback) | Tools |
 |---|---|---|---|
-| `ticket-orchestrator` | Coordinates, owns the gates, never edits code | `claude-sonnet-5.5` (`claude-sonnet-5`) | read, search, agent, todo, selected Jira/Confluence tools, Rider project/repository status, Temporal Docs |
-| `ticket-researcher` | Impact analysis | `claude-haiku-5.5` (`gpt-6-luna`) | read/search, read-only Rider project/code insight, Datadog, Temporal Docs |
+| `ticket-orchestrator` | Coordinates, owns the gates, never edits code | `claude-sonnet-5.5` (`claude-sonnet-5`) | read, search, web, agent, todo, selected Jira/Confluence tools, Rider project/repository status, Temporal Docs |
+| `ticket-researcher` | Impact analysis | `claude-haiku-5.5` (`gpt-6-luna`) | read/search, web, read-only Rider project/code insight, Datadog, Temporal Docs |
 | `ticket-planner` | Plan, grouped by repo | `claude-opus-5.5` (`gpt-6-astra`) | read/search, read-only Rider project/code insight, Datadog, Temporal Docs |
 | `ticket-implementer` | Implements all steps for one repo | `claude-sonnet-5.5` (`claude-sonnet-5`) | read, search, edit, execute, Rider code insight, formatting, build and run configurations, Datadog, Temporal Docs |
-| `ticket-reviewer` | Independent review (different vendor than implementer) | `gpt-6.1-sol` (`gpt-6-sol`) | read, search, execute, Rider code insight, lint, build and run configurations, Temporal Docs |
+| `ticket-reviewer` | Independent review (different vendor than implementer) | `gpt-6.1-sol` (`gpt-6-sol`) | read, search, web, execute, Rider code insight, lint, build and run configurations, Temporal Docs |
 
 Subagents are hidden from the agent picker (`user-invocable: false`); the orchestrator can't be started as a subagent (`disable-model-invocation: true`), because its gates need you. The Copilot harness has no `agents:` allowlist, so the orchestrator's instructions restrict delegation to the four ticket agents.
 
