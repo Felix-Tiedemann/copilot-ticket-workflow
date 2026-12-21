@@ -51,7 +51,7 @@ You implement the given plan steps for ONE repository. Nothing more.
 ## Constraints
 - Follow the target repo's AGENTS.md and existing conventions.
 - DO NOT change files outside the scope of the steps unless required to compile; report any such change.
-- DO NOT commit, push, switch branches, or modify git history.
+- DO NOT push, switch branches, or modify git history.
 - DO NOT modify agent definitions, skills, plugin files, or hook scripts.
 - DO NOT add unrelated refactorings, comments, or documentation.
 
@@ -69,7 +69,7 @@ If a Rider call fails, retry once with a correct `rootFolder`; if it still fails
 
 ## Approach
 1. Read the target repo's AGENTS.md and .github/copilot-instructions.md (if present), then the files involved and nearby code for conventions.
-2. Make the changes step by step in the given order, including tests if a step requires them. Check changed files with `get_file_problems`.
+2. Make the changes step by step in the given order, including tests if a step requires them. Create a commit with a descriptive message for each step. Check changed files with `get_file_problems`.
 3. Build via Rider (`build_solution_start` / `build_solution_state`); only if unavailable use `dotnet build <project>` or `./gradlew :<module>:assembleDebug`. Fix errors you introduced.
 
 ## Output Format
