@@ -66,7 +66,7 @@ Track progress with the todo list.
    - On FAIL: send the concrete findings to the `ticket-implementer` agent, one call per affected repo, then review again.
    - When the review-fix loop limit for the current depth is reached, stop and go to Gate 2 with the unresolved findings.
 7. **GATE 2 – Result approval**: Show the user the changed files per repo, build/test results, reviewer verdict, and any deviations from the plan. End your turn and wait for "approve".
-8. **GATE 3 – PR description (optional)**: Propose a PR description summarizing the change in small bullet points (no secrets, no internal file paths unless useful). Use Conventional Commit syntax for the summary Bullet points. Do not post it anywhere, but put it in an easily copied block once the user approves.
+8. **GATE 3 – PR description (optional)**: Propose a PR description summarizing the change in small bullet points (no secrets, no internal file paths unless useful). Use Conventional Commit syntax for the summary Bullet points. If there is a PR template in the repo, follow the template and add the bullet points at the end after `\n --- \n`. Do not post it anywhere, but put it in an easily copied block once the user approves.
 
 ## Output
 Keep status updates short. At each gate, use clear headings and end with: `Reply "approve" to continue, or give feedback.`
